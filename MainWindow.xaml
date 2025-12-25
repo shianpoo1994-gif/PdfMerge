@@ -1,0 +1,42 @@
+﻿<Window x:Class="PdfMerge.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PdfMerge"
+        Title="Pdf Merge" Height="480" Width="760"
+        local:FileDropBehavior.DropCommand="{Binding DropFilesCommand}"
+        AllowDrop="True">
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Margin="0,0,0,8" TextWrapping="Wrap">
+            提示：可将 PDF 直接拖到窗口添加；列表支持拖拽排序；仅支持未加密（无密码）PDF。
+        </TextBlock>
+
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="6">
+            <ListBox Margin="6"
+                     ItemsSource="{Binding Files}"
+                     SelectedItem="{Binding SelectedFile}"
+                     DisplayMemberPath="DisplayName"
+                     local:ListBoxReorderBehavior.IsEnabled="True"/>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,10">
+            <Button Width="110" Margin="0,0,8,0" Command="{Binding AddFilesCommand}">添加PDF…</Button>
+            <Button Width="110" Margin="0,0,8,0" Command="{Binding RemoveSelectedCommand}">删除选中</Button>
+            <Button Width="110" Margin="0,0,8,0" Command="{Binding MoveUpCommand}">上移</Button>
+            <Button Width="110" Margin="0,0,8,0" Command="{Binding MoveDownCommand}">下移</Button>
+            <Button Width="130" Command="{Binding MergeExportCommand}">合并并导出…</Button>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3">
+            <ProgressBar Height="18" Minimum="0" Maximum="100" Value="{Binding ProgressValue}"/>
+            <TextBlock Margin="0,6,0,0" Text="{Binding StatusText}"/>
+        </StackPanel>
+    </Grid>
+</Window>
